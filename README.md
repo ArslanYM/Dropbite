@@ -22,7 +22,7 @@ no telemetry and no network calls.
 | --- | --- |
 | ![Pinned tab](docs/assets/panel-pinned-dark.png) | ![Preferences](docs/assets/preferences.png) |
 
-**Website:** <https://arslanym.github.io/ledge/> (the source is [docs/index.html](docs/index.html),
+**Website:** <https://arslanym.github.io/dropbite/> (the source is [docs/index.html](docs/index.html),
 served by GitHub Pages from `/docs`). **Narrated tour:** [light](docs/assets/dropbite-demo-light.mp4)
 and [dark](docs/assets/dropbite-demo-dark.mp4), under a minute, with captions.
 
@@ -107,15 +107,15 @@ Dropbite is for getting back to something you saw, copied or captured a while ag
 **Requirements:** macOS 13 Ventura or later, Apple silicon or Intel.
 
 **Download:** get `Dropbite.zip` from the
-[latest release](https://github.com/ArslanYM/ledge/releases/latest), unzip it and move
+[latest release](https://github.com/ArslanYM/dropbite/releases/latest), unzip it and move
 `Dropbite.app` to Applications. The app is not notarized yet, so the first launch needs
 the steps under [Opening an unsigned app](#opening-an-unsigned-app).
 
 **Or build it yourself** (Xcode 16 or later, about a minute, no dependencies):
 
 ```bash
-git clone https://github.com/ArslanYM/ledge.git
-cd ledge
+git clone https://github.com/ArslanYM/dropbite.git
+cd dropbite
 xcodebuild -project Dropbite.xcodeproj -scheme Dropbite -configuration Release -derivedDataPath build build
 cp -R build/Build/Products/Release/Dropbite.app /Applications/
 open /Applications/Dropbite.app
@@ -124,8 +124,6 @@ open /Applications/Dropbite.app
 The Release build is a universal binary. On first launch the buddy appears in the
 bottom right corner of your screen, a tray icon appears in the menu bar, and the panel
 is shown once.
-
-The repository is still called `ledge`, the project's first name.
 
 ### Opening an unsigned app
 

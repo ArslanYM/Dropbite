@@ -171,9 +171,9 @@ final class PanelSnapshotTests: XCTestCase {
         await core.ingestDrop([
             DropPayload(content: .files([document])),
             DropPayload(content: .files([imageURL])),
-            DropPayload(content: .link("https://github.com/ArslanYM/ledge")),
+            DropPayload(content: .link("https://github.com/ArslanYM/dropbite")),
             DropPayload(content: .link("https://en.wikipedia.org/wiki/Tree_frog")),
-            DropPayload(content: .link("https://github.com/ArslanYM/ledge/issues")),
+            DropPayload(content: .link("https://github.com/ArslanYM/dropbite/issues")),
             DropPayload(content: .text("Standup at 9:30. Demo the screenshot inbox and OCR search.")),
         ])
         if let first = try await core.store.items(in: .screenshots).first(where: { $0.title.contains("11.42.40") }) {
