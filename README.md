@@ -31,12 +31,13 @@ macOS 13 or later, Apple silicon and Intel.
     <td align="center"><img src="docs/assets/buddy-frog-open.png" width="112" alt="Pip"><br><b>Pip</b><br><sub>frog</sub></td>
     <td align="center"><img src="docs/assets/buddy-shark-open.png" width="112" alt="Finn"><br><b>Finn</b><br><sub>shark</sub></td>
     <td align="center"><img src="docs/assets/buddy-cat-open.png" width="112" alt="Mochi"><br><b>Mochi</b><br><sub>cat</sub></td>
+    <td align="center"><img src="docs/assets/buddy-monster-open.png" width="112" alt="Gulp"><br><b>Gulp</b><br><sub>monster</sub></td>
   </tr>
 </table>
 </div>
 
 The buddy sits on top of your windows, on every desktop. Start dragging anything,
-anywhere, and it notices: its eyes follow what you carry and its mouth opens wider as
+anywhere, and it notices: it turns to face what you carry and its jaws open wider as
 you come closer. Drop, and it chews and smiles. Click it to open the panel, drag it to
 move it, right-click it for the menu. It comes in three sizes, and the panel takes its
 accent color from the character you pick.

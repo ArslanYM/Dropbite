@@ -8,6 +8,7 @@ enum BuddyKind: String, CaseIterable, Identifiable, Sendable {
     case frog
     case shark
     case cat
+    case monster
 
     var id: String { rawValue }
 
@@ -19,6 +20,7 @@ enum BuddyKind: String, CaseIterable, Identifiable, Sendable {
         case .frog: return L("Pip")
         case .shark: return L("Finn")
         case .cat: return L("Mochi")
+        case .monster: return L("Gulp")
         }
     }
 
@@ -29,6 +31,7 @@ enum BuddyKind: String, CaseIterable, Identifiable, Sendable {
         case .frog: return L("Frog")
         case .shark: return L("Shark")
         case .cat: return L("Cat")
+        case .monster: return L("Monster")
         }
     }
 }
@@ -98,6 +101,14 @@ enum BuddyPlacement {
     /// The bottom right corner of the screen, clear of the Dock.
     static func defaultOrigin(windowSize: CGSize, visible: CGRect, inset: CGFloat = 8) -> CGPoint {
         CGPoint(x: visible.maxX - windowSize.width - inset, y: visible.minY + inset)
+    }
+
+    /// Whether a buddy at this spot should face right: it looks toward the middle of
+    /// the screen it is on, where the things to eat come from.
+    static func facesRight(buddy: CGRect, screens: [CGRect]) -> Bool {
+        let screen = screens.max { area($0.intersection(buddy)) < area($1.intersection(buddy)) }
+        guard let screen else { return false }
+        return buddy.midX < screen.midX
     }
 
     /// Moves a window fully onto the screen it overlaps most, or the nearest one.

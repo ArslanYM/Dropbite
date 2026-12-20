@@ -54,7 +54,9 @@ struct PanelRootView: View {
             BuddyArt(
                 kind: model.buddyKind,
                 open: model.isDropTargeted ? 1 : 0,
-                happy: model.toast != nil)
+                happy: model.toast != nil,
+                // It looks at the search field beside it.
+                facesRight: true)
                 .frame(width: 44, height: 44)
                 .animation(Theme.pop, value: model.isDropTargeted)
                 .animation(Theme.pop, value: model.toast)

@@ -97,7 +97,7 @@ final class PanelSnapshotTests: XCTestCase {
             .background(Color(nsColor: Self.backdrop(for: appearance)))
             try render(
                 sheet, name: "buddies-\(appearance == .aqua ? "light" : "dark")", appearance: appearance,
-                size: NSSize(width: 150 * 4 + 40 + 18 * 4 + 60, height: 150 * 5 + 18 * 4 + 60))
+                size: NSSize(width: 150 * 4 + 40 + 18 * 4 + 60, height: 150 * CGFloat(BuddyKind.allCases.count) + 18 * CGFloat(BuddyKind.allCases.count - 1) + 60))
         }
         // The app icon: Rex on a soft tile, in the usual macOS icon proportions.
         let icon = ZStack {
@@ -373,7 +373,7 @@ final class PanelSnapshotTests: XCTestCase {
             scene.isPanelVisible = false
             panel.didHide()
             await recorder.record(for: 0.4)
-            for kind in [BuddyKind.dragon, .frog, .shark, .cat, .dino] {
+            for kind in [BuddyKind.dragon, .frog, .shark, .cat, .monster, .dino] {
                 Theme.buddy = kind
                 buddy.kind = kind
                 buddy.greet()

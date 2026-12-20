@@ -21,6 +21,14 @@ final class BuddyModel: ObservableObject {
     @Published private(set) var crumb: String?
     /// New screenshots the user has not looked at yet.
     @Published var badge = 0
+    /// Which way the character faces right now. It turns toward whatever is dragged.
+    @Published private(set) var facesRight = false
+    /// Which way it faces when nothing is happening: toward the middle of the screen.
+    var restsFacingRight = false {
+        didSet {
+            if phase == .idle { facesRight = restsFacingRight }
+        }
+    }
 
     private enum Phase {
         case idle
@@ -64,6 +72,10 @@ final class BuddyModel: ObservableObject {
         let distance = max(hypot(offset.width, offset.height), 1)
         let reach = min(distance / 60, 1)
         let closeness = 1 - min(max((distance - size) / 320, 0), 1)
+        // Turn around only for something clearly on the other side, so it does not flicker.
+        if abs(offset.width) > size * 0.4 {
+            facesRight = offset.width > 0
+        }
         withAnimation(Theme.smooth) {
             look = CGSize(width: offset.width / distance * reach, height: -offset.height / distance * reach)
             mouth = 0.3 + 0.4 * closeness
@@ -101,6 +113,7 @@ final class BuddyModel: ObservableObject {
             scale = 1
             look = .zero
         }
+        facesRight = restsFacingRight
     }
 
     // MARK: - Eating
@@ -202,7 +215,8 @@ struct BuddyStageView: View {
 
     var body: some View {
         ZStack {
-            BuddyArt(kind: model.kind, open: model.mouth, blink: model.blink, look: model.look, happy: model.isHappy)
+            BuddyArt(kind: model.kind, open: model.mouth, blink: model.blink, look: model.look, happy: model.isHappy,
+                facesRight: model.facesRight)
                 .frame(width: model.size, height: model.size)
                 .scaleEffect(model.scale, anchor: .bottom)
                 .offset(y: -model.lift)

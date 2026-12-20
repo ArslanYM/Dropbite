@@ -63,12 +63,15 @@ Characters are drawn in code, in `Dropbite/Views/BuddyArt.swift`. Add a case to 
 (`Dropbite/Models/Buddy.swift`) with a name and species, and give it a palette: body, shade,
 belly, one extra color, an outline (a dark tone of the body, not black) and an iris.
 
-Every character is built from the same pieces, back to front: `tail`, `wings`, `torso`,
-`feet`, `arms`, `crown` (horns, ears, fins), `head`, `markings` and `details`. Add your
-case to the switches that need it and draw with the `piece` helper, which adds the
-outline and the shaded side. The mouth, eyes, blink and chewing are shared, so a new
-character gets them for free. Keep the design your own: no characters from games, films
-or other apps.
+Every character is seen from the side, facing left, and shares one skeleton: an upper
+and a lower jaw that turn around a hinge. Describe yours in `BuddyRig.of`: the hinge, the
+outline of each jaw as a list of points (a smooth curve is drawn through them), how far
+each jaw turns, where the eye is, and the teeth. Then add your case to the switches for
+what is around the jaws: `behind` (tail, wings, far legs), `bodyParts`, `headBack` (horns,
+far ear), `headMarkings`, `headFront` and `front` (arms, fins). Draw with the `piece`
+helper, which adds the outline and the shaded side. The eyes, blink, chewing and turning
+around are shared, so a new character gets them for free. Keep the design your own: no
+characters from games, films or other apps.
 
 Run `./Scripts/make-demo-video.sh` and look at `docs/assets/buddies-light.png` to check
 it in every mood, and at the small one on the right to check it still reads at menu size.

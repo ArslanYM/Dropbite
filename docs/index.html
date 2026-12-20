@@ -192,7 +192,7 @@
   .play .chapters { margin-top: 12px; }
 
   /* The family */
-  .family { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .family { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
   .family button {
     display: grid; justify-items: center; gap: 2px; padding: 20px 10px 18px; border-radius: 24px; border: 1px solid var(--line);
     background: var(--card); color: inherit; font: inherit; cursor: pointer; transition: border-color 0.15s, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
@@ -418,6 +418,7 @@
           <button type="button" data-kind="frog" data-name="Pip" aria-pressed="false">Pip</button>
           <button type="button" data-kind="shark" data-name="Finn" aria-pressed="false">Finn</button>
           <button type="button" data-kind="cat" data-name="Mochi" aria-pressed="false">Mochi</button>
+          <button type="button" data-kind="monster" data-name="Gulp" aria-pressed="false">Gulp</button>
         </div>
       </div>
     </div>
@@ -529,7 +530,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="balance">Pick who lives on your screen.</h2>
-        <p class="balance">Five characters come with Dropbite. Each one opens its mouth for a drag, chews, and smiles when it is done. Point at one to see.</p>
+        <p class="balance">Six characters come with Dropbite. Each one opens its mouth for a drag, chews, and smiles when it is done. Point at one to see.</p>
       </div>
       <div class="family" id="family-list">
         <button type="button" data-kind="dino"><span class="face"><img src="assets/buddy-dino-idle.png" width="240" height="240" alt="" loading="lazy"><img src="assets/buddy-dino-open.png" width="240" height="240" alt="" loading="lazy"></span><b>Rex</b><span>Dinosaur</span></button>
@@ -537,6 +538,7 @@
         <button type="button" data-kind="frog"><span class="face"><img src="assets/buddy-frog-idle.png" width="240" height="240" alt="" loading="lazy"><img src="assets/buddy-frog-open.png" width="240" height="240" alt="" loading="lazy"></span><b>Pip</b><span>Frog</span></button>
         <button type="button" data-kind="shark"><span class="face"><img src="assets/buddy-shark-idle.png" width="240" height="240" alt="" loading="lazy"><img src="assets/buddy-shark-open.png" width="240" height="240" alt="" loading="lazy"></span><b>Finn</b><span>Shark</span></button>
         <button type="button" data-kind="cat"><span class="face"><img src="assets/buddy-cat-idle.png" width="240" height="240" alt="" loading="lazy"><img src="assets/buddy-cat-open.png" width="240" height="240" alt="" loading="lazy"></span><b>Mochi</b><span>Cat</span></button>
+        <button type="button" data-kind="monster"><span class="face"><img src="assets/buddy-monster-idle.png" width="240" height="240" alt="" loading="lazy"><img src="assets/buddy-monster-open.png" width="240" height="240" alt="" loading="lazy"></span><b>Gulp</b><span>Monster</span></button>
       </div>
     </div>
   </section>
@@ -695,7 +697,7 @@
 <aside class="pip" id="pip" aria-label="Video: Dropbite shown in about a minute, with captions and no sound">
   <video id="demo-video" autoplay muted loop playsinline preload="metadata"
          poster="assets/dropbite-demo-light-poster.jpg" width="1520" height="950"
-         aria-label="A captioned tour without sound: a file and then a link are dragged to the buddy, which opens its mouth and eats them; the panel shows them sorted; then a new screenshot, search inside screenshots, clipboard history and the five characters">
+         aria-label="A captioned tour without sound: a file and then a link are dragged to the buddy, which opens its mouth and eats them; the panel shows them sorted; then a new screenshot, search inside screenshots, clipboard history and the characters">
     <source src="assets/dropbite-demo-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
     <source src="assets/dropbite-demo-light.mp4" type="video/mp4">
   </video>

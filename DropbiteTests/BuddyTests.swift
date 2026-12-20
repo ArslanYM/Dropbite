@@ -54,6 +54,16 @@ final class DragDetectorTests: XCTestCase {
 }
 
 final class BuddyPlacementTests: XCTestCase {
+    func testBuddyFacesTheMiddleOfItsScreen() {
+        let screens = [CGRect(x: 0, y: 0, width: 1_440, height: 900), CGRect(x: 1_440, y: 0, width: 1_920, height: 1_080)]
+        XCTAssertFalse(BuddyPlacement.facesRight(buddy: CGRect(x: 1_300, y: 8, width: 140, height: 140), screens: screens))
+        XCTAssertTrue(BuddyPlacement.facesRight(buddy: CGRect(x: 8, y: 8, width: 140, height: 140), screens: screens))
+        // On the second screen, the left edge is still left of that screen's middle.
+        XCTAssertTrue(BuddyPlacement.facesRight(buddy: CGRect(x: 1_460, y: 8, width: 140, height: 140), screens: screens))
+        XCTAssertFalse(BuddyPlacement.facesRight(buddy: CGRect(x: 3_200, y: 8, width: 140, height: 140), screens: screens))
+        XCTAssertFalse(BuddyPlacement.facesRight(buddy: .zero, screens: []))
+    }
+
     private let screen = CGRect(x: 0, y: 0, width: 1_440, height: 900)
     private let panel = CGSize(width: 780, height: 600)
 
@@ -144,8 +154,8 @@ final class BuddySettingsTests: XCTestCase {
     }
 
     func testEveryCharacterHasANameAndASpecies() {
-        XCTAssertEqual(BuddyKind.allCases.count, 5)
-        XCTAssertEqual(Set(BuddyKind.allCases.map(\.name)).count, 5)
+        XCTAssertEqual(BuddyKind.allCases.count, 6)
+        XCTAssertEqual(Set(BuddyKind.allCases.map(\.name)).count, 6)
         for kind in BuddyKind.allCases {
             XCTAssertFalse(kind.species.isEmpty)
         }

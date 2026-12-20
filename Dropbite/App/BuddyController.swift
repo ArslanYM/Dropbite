@@ -337,6 +337,12 @@ final class BuddyController {
         }
         origin = BuddyPlacement.clamped(origin: origin, windowSize: size, screens: screens)
         panel.setFrame(NSRect(origin: origin, size: size), display: true)
+        updateFacing()
+    }
+
+    private func updateFacing() {
+        model.restsFacingRight = BuddyPlacement.facesRight(
+            buddy: panel.frame, screens: NSScreen.screens.map(\.frame))
     }
 
     private func savePosition() {
@@ -347,6 +353,7 @@ final class BuddyController {
             panel.setFrameOrigin(origin)
         }
         settings.buddyOrigin = origin
+        updateFacing()
     }
 
     private func updateAccessibility() {
