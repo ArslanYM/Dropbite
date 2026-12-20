@@ -259,73 +259,98 @@ final class PanelSnapshotTests: XCTestCase {
                 appearance: appearance,
                 directory: outputDirectory.appendingPathComponent("frames-\(name)", isDirectory: true))
 
-            // Each scene sets the caption that is spoken over it, then holds until the
-            // sentence has had time to be said.
-            func narrate(_ text: String) async {
+            // Each scene sets a caption, then holds until it has had time to be read.
+            func caption(_ text: String) async {
                 await recorder.finishCue()
                 withAnimation(Theme.smooth) { scene.caption = text }
                 recorder.beginCue(text)
             }
 
-            await narrate("This is Dropbite, a little buddy that lives on your screen.")
-            await recorder.record(for: 0.9)
-            buddy.blinkOnce()
+            /// Carries what the pointer holds to the buddy and drops it in, the way the
+            /// app sees a real drag: begin, move, enter, drop.
+            func feed(from home: CGPoint, _ payload: DropPayload) async {
+                scene.isCarrying = true
+                buddy.dragBegan()
+                await recorder.record(for: 0.5)
+                let steps = 18
+                for step in 1...steps {
+                    let t = CGFloat(step) / CGFloat(steps)
+                    let eased = t * t * (3 - 2 * t)
+                    let point = CGPoint(
+                        x: home.x + (DemoStage.dropPoint.x - home.x) * eased,
+                        y: home.y + (DemoStage.dropPoint.y - home.y) * eased - sin(t * .pi) * 60)
+                    withAnimation(.linear(duration: 0.1).speed(Theme.motionSpeed)) { scene.pointer = point }
+                    buddy.dragMoved(offset: CGSize(
+                        width: point.x - DemoStage.buddyCenter.x, height: DemoStage.buddyCenter.y - point.y))
+                    if step == steps - 1 { buddy.dragEntered() }
+                    await recorder.record(for: 0.1)
+                }
+                await recorder.record(for: 0.5)
+                withAnimation(.easeIn(duration: 0.16).speed(Theme.motionSpeed)) { scene.isSwallowed = true }
+                buddy.eat(count: 1)
+                await core.ingestDrop([payload])
+                await recorder.record(for: 2.2)
+                scene.isCarrying = false
+                scene.isSwallowed = false
+            }
+
+            await caption("Dropbite is a little buddy that lives on your screen.")
             await recorder.record(for: 0.8)
+            buddy.blinkOnce()
+            await recorder.record(for: 0.7)
             buddy.hop()
 
-            // Pick up a file in the Finder window. The buddy notices at once.
-            await narrate("Start dragging anything, and it notices.")
+            // A file from the Finder window.
+            await caption("Drag a file. It sees it coming and opens wide.")
             await scene.movePointer(to: DemoStage.fileHome, over: 0.6, recorder: recorder)
-            scene.isCarrying = true
-            buddy.dragBegan()
-            await recorder.record(for: 0.6)
+            await feed(from: DemoStage.fileHome, DropPayload(content: .files([document])))
+            await caption("It chews, and the file is saved. The original stays where it was.")
 
-            // Carry it across the desktop. The eyes follow and the mouth opens wider.
-            await narrate("Bring it closer, and it opens wide.")
-            let steps = 18
-            for step in 1...steps {
-                let t = CGFloat(step) / CGFloat(steps)
-                let eased = t * t * (3 - 2 * t)
-                let point = CGPoint(
-                    x: DemoStage.fileHome.x + (DemoStage.dropPoint.x - DemoStage.fileHome.x) * eased,
-                    y: DemoStage.fileHome.y + (DemoStage.dropPoint.y - DemoStage.fileHome.y) * eased
-                        - sin(t * .pi) * 60)
-                withAnimation(.linear(duration: 0.1).speed(Theme.motionSpeed)) { scene.pointer = point }
-                buddy.dragMoved(offset: CGSize(
-                    width: point.x - DemoStage.buddyCenter.x, height: DemoStage.buddyCenter.y - point.y))
-                if step == steps - 1 { buddy.dragEntered() }
-                await recorder.record(for: 0.1)
-            }
-            await recorder.record(for: 0.5)
-
-            // Drop: the file goes in, the buddy chews, and the file is pinned for real.
-            await narrate("Drop. It chews, and your file is saved. The original stays where it was.")
-            withAnimation(.easeIn(duration: 0.16).speed(Theme.motionSpeed)) { scene.isSwallowed = true }
-            buddy.eat(count: 1)
-            await core.ingestDrop([DropPayload(content: .files([document]))])
-            await recorder.record(for: 2.3)
-            scene.isCarrying = false
-            scene.isSwallowed = false
+            // A link from the browser's address bar.
+            await caption("Links work too. Drag one from your browser.")
+            scene.carriesLink = true
+            await scene.movePointer(to: DemoStage.linkHome, over: 0.7, recorder: recorder)
+            await feed(from: DemoStage.linkHome, DropPayload(content: .link(DemoStage.link)))
+            scene.carriesLink = false
 
             // Click the buddy: the panel opens beside it, on what it is holding.
-            await narrate("Click the buddy to see what it holds, sorted into links, files, images and notes.")
+            await caption("Click the buddy. Everything is sorted: links, files, images, notes.")
             await scene.movePointer(to: DemoStage.buddyCenter, over: 0.4, recorder: recorder)
             // New screenshots would open the inbox first; here the meal is the news.
             _ = await core.consumeUnviewedScreenshots()
             panel.select(tab: .pinned)
             scene.isPanelVisible = true
             panel.prepareForShow()
-            await recorder.record(for: 2.4)
+            await recorder.record(for: 2.6)
+            await caption("Press Return to copy one, or drag it back out into any app.")
+            for direction in [MoveDirection.right, .right, .down] {
+                panel.perform(.move(direction, extend: false))
+                await recorder.record(for: 0.45)
+            }
+            await recorder.record(for: 0.6)
+            scene.isPanelVisible = false
+            panel.didHide()
 
-            // The screenshot inbox, then a word that only appears inside a screenshot.
-            await narrate("It also collects every screenshot you take.")
+            // A new screenshot: the buddy hops and shows a badge.
+            await caption("Take a screenshot and the buddy catches it.")
+            await scene.movePointer(to: CGPoint(x: 700, y: 520), over: 0.5, recorder: recorder)
+            buddy.badge = 1
+            buddy.hop()
+            await recorder.record(for: 1.5)
+            await scene.movePointer(to: DemoStage.buddyCenter, over: 0.5, recorder: recorder)
+            buddy.badge = 0
             panel.select(tab: .screenshots)
-            await recorder.record(for: 1.3)
+            scene.isPanelVisible = true
+            panel.prepareForShow()
+            await caption("Your screenshots wait in an inbox, grouped by day.")
+            await recorder.record(for: 1.6)
             for direction in [MoveDirection.right, .right, .down] {
                 panel.perform(.move(direction, extend: false))
                 await recorder.record(for: 0.4)
             }
-            await narrate("It reads the text inside them, so you can search for it.")
+
+            // A word that only appears inside a screenshot.
+            await caption("Search finds the words inside a screenshot.")
             for character in "invoice" {
                 panel.query.append(character)
                 await recorder.record(for: 0.14)
@@ -335,7 +360,7 @@ final class PanelSnapshotTests: XCTestCase {
             await recorder.record(for: 0.4)
 
             // Clipboard history.
-            await narrate("Everything you copy is kept too. Press Return to copy it again.")
+            await caption("Everything you copy is kept too, except passwords.")
             panel.select(tab: .clipboard)
             await recorder.record(for: 1.6)
             for direction in [MoveDirection.right, .down] {
@@ -344,7 +369,7 @@ final class PanelSnapshotTests: XCTestCase {
             }
 
             // Close the panel and meet the rest of the family.
-            await narrate("Pick the character you like.")
+            await caption("Pick the character you like.")
             scene.isPanelVisible = false
             panel.didHide()
             await recorder.record(for: 0.4)
@@ -355,7 +380,7 @@ final class PanelSnapshotTests: XCTestCase {
                 await recorder.record(for: 0.95)
             }
 
-            await narrate("Dropbite is free and open source, and nothing ever leaves your Mac.")
+            await caption("Free, open source, and nothing ever leaves your Mac.")
             buddy.greet()
             await recorder.record(for: 1.2)
             await recorder.finishCue()
@@ -364,9 +389,9 @@ final class PanelSnapshotTests: XCTestCase {
 
             try recorder.finish()
             // Leave the sample data as it was for the next appearance.
-            if let added = try await core.store.items(in: .pinned).first(where: { $0.title.contains("Trip plan") }) {
-                await core.remove([added])
-            }
+            let added = try await core.store.items(in: .pinned)
+                .filter { $0.title.contains("Trip plan") || $0.text == DemoStage.link }
+            await core.remove(added)
         }
     }
 
@@ -535,27 +560,27 @@ private final class FrameRecorder {
         }
     }
 
-    // MARK: Narration cues
+    // MARK: Caption cues
 
     private var cues: [(time: TimeInterval, text: String)] = []
 
     private var now: TimeInterval { Date().timeIntervalSince(start) / Self.slowdown }
 
-    /// Notes that `text` starts being spoken now.
+    /// Notes that the caption `text` appears now.
     func beginCue(_ text: String) {
         cues.append((now, text))
     }
 
-    /// Keeps recording until the current sentence has had time to be spoken.
+    /// Keeps recording until the current caption has had time to be read.
     func finishCue() async {
         guard let cue = cues.last else { return }
         let words = Double(cue.text.split(separator: " ").count)
-        let remaining = cue.time + words * 0.4 + 0.7 - now
+        let remaining = cue.time + words * 0.3 + 0.9 - now
         if remaining > 0 { await record(for: remaining) }
     }
 
     /// Writes the ffmpeg concat list, giving each frame the time it was really on screen,
-    /// and the narration cues as "seconds<tab>sentence" lines.
+    /// and the caption cues as "seconds<tab>sentence" lines.
     func finish() throws {
         let cueList = cues.map { String(format: "%.3f", $0.time) + "\t" + $0.text }.joined(separator: "\n") + "\n"
         try cueList.write(to: directory.appendingPathComponent("cues.txt"), atomically: true, encoding: .utf8)
@@ -579,8 +604,10 @@ final class DemoScene: ObservableObject {
     @Published var isCarrying = false
     @Published var isSwallowed = false
     @Published var isPanelVisible = false
-    /// The sentence being spoken, shown at the top for people watching without sound.
+    /// One line that says what is happening. The video has no sound.
     @Published var caption = ""
+    /// The pointer carries a link from the browser instead of the file.
+    @Published var carriesLink = false
 
     fileprivate func movePointer(to point: CGPoint, over duration: Double, recorder: FrameRecorder) async {
         withAnimation(.easeInOut(duration: duration).speed(Theme.motionSpeed)) { pointer = point }
@@ -602,6 +629,8 @@ struct DemoStage: View {
     static let fileHome = CGPoint(x: 214, y: 268)
     /// Where the pointer lets go: just in front of the open mouth, so the mouth stays visible.
     static let dropPoint = CGPoint(x: 1_112, y: 668)
+    static let linkHome = CGPoint(x: 760, y: 236)
+    static let link = "https://en.wikipedia.org/wiki/Dinosaur"
 
     private var isDark: Bool { colorScheme == .dark }
 
@@ -616,6 +645,9 @@ struct DemoStage: View {
             finderWindow
                 .position(x: 330, y: 300)
 
+            browserWindow
+                .position(x: 860, y: 290)
+
             if scene.isPanelVisible {
                 PanelRootView(model: panel)
                     .position(
@@ -628,7 +660,13 @@ struct DemoStage: View {
                 .position(Self.buddyCenter)
 
             if scene.isCarrying {
-                fileIcon(name: "Trip plan.txt", tint: .blue)
+                Group {
+                    if scene.carriesLink {
+                        linkChip
+                    } else {
+                        fileIcon(name: "Trip plan.txt", tint: .blue)
+                    }
+                }
                     .scaleEffect(scene.isSwallowed ? 0.15 : 0.9)
                     .opacity(scene.isSwallowed ? 0 : 0.95)
                     .position(
@@ -657,6 +695,56 @@ struct DemoStage: View {
         .clipped()
     }
 
+    private var linkChip: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "link").font(.system(size: 11, weight: .bold))
+            Text("en.wikipedia.org/wiki/Dinosaur").font(.system(size: 12, weight: .medium))
+        }
+        .foregroundStyle(Color.black.opacity(0.8))
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(Capsule().fill(Color.white))
+        .overlay(Capsule().strokeBorder(Color.black.opacity(0.12)))
+        .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+    }
+
+    /// A browser-like window with an address bar to drag a link from.
+    private var browserWindow: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                ForEach([Color.red, .yellow, .green], id: \.self) { color in
+                    Circle().fill(color.opacity(0.9)).frame(width: 12, height: 12)
+                }
+                HStack(spacing: 6) {
+                    Image(systemName: "lock.fill").font(.system(size: 9))
+                    Text("en.wikipedia.org/wiki/Dinosaur").font(.system(size: 12))
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 10)
+                .frame(height: 26)
+                .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color.primary.opacity(0.07)))
+            }
+            .padding(.horizontal, 14)
+            .frame(height: 44)
+            Divider()
+            VStack(alignment: .leading, spacing: 9) {
+                Text("Dinosaur").font(.system(size: 22, weight: .semibold, design: .serif))
+                ForEach([300, 330, 280, 310, 200] as [CGFloat], id: \.self) { width in
+                    RoundedRectangle(cornerRadius: 3).fill(Color.primary.opacity(0.12)).frame(width: width, height: 7)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(18)
+            Spacer(minLength: 0)
+        }
+        .frame(width: 400, height: 230)
+        .background(isDark ? Color(white: 0.14) : Color.white)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.primary.opacity(0.12)))
+        .shadow(color: .black.opacity(0.22), radius: 24, y: 12)
+    }
+
     private var finderWindow: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
@@ -672,7 +760,7 @@ struct DemoStage: View {
             .frame(height: 40)
             Divider()
             LazyVGrid(columns: Array(repeating: GridItem(.fixed(104)), count: 4), spacing: 18) {
-                fileIcon(name: "Trip plan.txt", tint: .blue).opacity(scene.isCarrying ? 0.3 : 1)
+                fileIcon(name: "Trip plan.txt", tint: .blue).opacity(scene.isCarrying && !scene.carriesLink ? 0.3 : 1)
                 fileIcon(name: "Budget.numbers", tint: .green)
                 fileIcon(name: "Logo.png", tint: .orange)
                 fileIcon(name: "Notes.md", tint: .purple)

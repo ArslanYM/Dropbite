@@ -60,10 +60,18 @@ New files are picked up automatically; you do not need to edit the project file.
 ## Adding a character
 
 Characters are drawn in code, in `Dropbite/Views/BuddyArt.swift`. Add a case to `BuddyKind`
-(`Dropbite/Models/Buddy.swift`) with a name and species, give it a palette, and draw its
-features in the `behind` and `front` switches. The mouth, eyes, blink and chewing are
-shared, so a new character gets them for free. Run `./Scripts/make-demo-video.sh` and
-look at `docs/assets/buddies-light.png` to check it in every mood.
+(`Dropbite/Models/Buddy.swift`) with a name and species, and give it a palette: body, shade,
+belly, one extra color, an outline (a dark tone of the body, not black) and an iris.
+
+Every character is built from the same pieces, back to front: `tail`, `wings`, `torso`,
+`feet`, `arms`, `crown` (horns, ears, fins), `head`, `markings` and `details`. Add your
+case to the switches that need it and draw with the `piece` helper, which adds the
+outline and the shaded side. The mouth, eyes, blink and chewing are shared, so a new
+character gets them for free. Keep the design your own: no characters from games, films
+or other apps.
+
+Run `./Scripts/make-demo-video.sh` and look at `docs/assets/buddies-light.png` to check
+it in every mood, and at the small one on the right to check it still reads at menu size.
 
 ## Schema changes
 
@@ -79,8 +87,7 @@ The images and videos in `docs/assets/` (used by the README and the website in
 ./Scripts/make-demo-video.sh   # needs ffmpeg; takes a few minutes
 ```
 
-The script also speaks the captions with the macOS `say` command and redraws the app
-icon. The scripted session, with its captions, is `testRecordDemoFrames` in
+The script also redraws the app icon. The video has captions and no sound. The scripted session, with its captions, is `testRecordDemoFrames` in
 `DropbiteTests/PanelSnapshotTests.swift`.
 
 ## Pull requests

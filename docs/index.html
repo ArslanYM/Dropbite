@@ -139,13 +139,7 @@
   .pip-bar button:hover { border-color: #737373; }
   .pip-bar button:focus-visible { outline-color: #fff; }
   .pip-bar svg { width: 15px; height: 15px; flex: none; }
-  .pip-bar .pip-sound { padding: 0 13px; background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
-  .pip-bar .pip-sound[aria-pressed="true"] { background: #171717; border-color: #333; color: #f5f5f5; }
   .pip-bar .spacer { flex: 1; }
-  .pip .when-on, .pip [aria-pressed="true"] .when-off { display: none; }
-  .pip [aria-pressed="true"] .when-on { display: inline-flex; }
-  .pip .when-off { display: inline-flex; align-items: center; gap: 6px; }
-  .pip [aria-pressed="true"] .when-on { align-items: center; gap: 6px; }
   .pip-open {
     position: fixed; right: 20px; bottom: 20px; z-index: 60; display: none; align-items: center; gap: 8px; padding: 10px 16px;
     border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
@@ -698,18 +692,14 @@
   </div>
 </footer>
 
-<aside class="pip" id="pip" aria-label="Video: Dropbite explained in under a minute">
+<aside class="pip" id="pip" aria-label="Video: Dropbite shown in about a minute, with captions and no sound">
   <video id="demo-video" autoplay muted loop playsinline preload="metadata"
          poster="assets/dropbite-demo-light-poster.jpg" width="1520" height="950"
-         aria-label="A narrated tour: a file is dragged across the desktop, the buddy opens its mouth and eats it, the panel shows it sorted under Files, then screenshots, search, clipboard history and the five characters">
+         aria-label="A captioned tour without sound: a file and then a link are dragged to the buddy, which opens its mouth and eats them; the panel shows them sorted; then a new screenshot, search inside screenshots, clipboard history and the five characters">
     <source src="assets/dropbite-demo-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)">
     <source src="assets/dropbite-demo-light.mp4" type="video/mp4">
   </video>
   <div class="pip-bar">
-    <button class="pip-sound" id="pip-sound" type="button" aria-pressed="false">
-      <span class="when-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM16 9l5 6M21 9l-5 6"/></svg>Turn sound on</span>
-      <span class="when-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Mute</span>
-    </button>
     <button id="pip-play" type="button" aria-label="Pause the video">
       <svg id="pip-play-icon" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>
     </button>
@@ -732,7 +722,6 @@
   var video = document.getElementById('demo-video');
   var pip = document.getElementById('pip');
   var pipOpen = document.getElementById('pip-open');
-  var soundButton = document.getElementById('pip-sound');
   var playButton = document.getElementById('pip-play');
   var sizeButton = document.getElementById('pip-size');
   var dark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -771,16 +760,6 @@
   playButton.addEventListener('click', togglePlayback);
   if (reduced.matches) { video.removeAttribute('autoplay'); video.pause(); showPlaying(false); }
 
-  // Sound is off until the visitor asks for it. Turning it on starts the tour from the top.
-  soundButton.addEventListener('click', function () {
-    var turnOn = video.muted;
-    video.muted = !turnOn;
-    soundButton.setAttribute('aria-pressed', turnOn ? 'true' : 'false');
-    if (turnOn) {
-      video.currentTime = 0;
-      video.play().catch(function () {});
-    }
-  });
   sizeButton.addEventListener('click', function () {
     var big = pip.classList.toggle('is-big');
     sizeButton.setAttribute('aria-pressed', big ? 'true' : 'false');
@@ -796,7 +775,7 @@
     pip.classList.remove('is-closed');
     pipOpen.classList.remove('is-shown');
     video.play().catch(function () {});
-    soundButton.focus();
+    playButton.focus();
   });
 
   // Feed the buddy: drag a snack onto it, or tap a snack.
