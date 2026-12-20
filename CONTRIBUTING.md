@@ -99,3 +99,13 @@ The script also redraws the app icon. The video has captions and no sound. The s
 
 By contributing you agree that your work is released under the [MIT License](LICENSE)
 and that you will follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Releasing
+
+The website's download button fetches `Dropbite.dmg` from the latest release, so every
+release needs that file under exactly that name:
+
+```bash
+./Scripts/make-dmg.sh
+gh release upload <tag> build/Dropbite.dmg --clobber
+```

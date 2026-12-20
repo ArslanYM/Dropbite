@@ -10,7 +10,7 @@ Drag a file, a link, a picture or some text to it. It opens its mouth, eats it,<
 and keeps it sorted next to your screenshots and everything you copy.
 
 [Website](https://arslanym.github.io/Dropbite/) &nbsp;·&nbsp;
-[Download](https://github.com/ArslanYM/Dropbite/releases/latest) &nbsp;·&nbsp;
+[Download for Mac](https://github.com/ArslanYM/Dropbite/releases/latest/download/Dropbite.dmg) &nbsp;·&nbsp;
 [Privacy](PRIVACY.md) &nbsp;·&nbsp;
 [Contributing](CONTRIBUTING.md)
 
@@ -71,9 +71,7 @@ real views with sample data on a drawn desktop. They are made by
 
 ## Install
 
-**Download.** Get `Dropbite.zip` from the
-[latest release](https://github.com/ArslanYM/Dropbite/releases/latest), unzip it and
-move `Dropbite.app` to Applications.
+**Download.** Get [Dropbite.dmg](https://github.com/ArslanYM/Dropbite/releases/latest/download/Dropbite.dmg), open it and drag Dropbite to Applications.
 
 The app is not notarized yet, so macOS blocks the first launch. To allow it once:
 
@@ -166,7 +164,7 @@ Dropbite/
   Resources/  asset catalog, en.lproj/Localizable.strings
 DropbiteTests/   unit and end-to-end tests
 Config/       Info.plist additions
-Scripts/      demo video, screenshot and app icon renderer; strings extractor
+Scripts/      demo video, screenshot and app icon renderer; installer disk image; strings extractor
 docs/         website, manual test checklist, screenshots
 ```
 
