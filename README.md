@@ -9,8 +9,8 @@
 Drag a file, a link, a picture or some text to it. It opens its mouth, eats it,<br>
 and keeps it sorted next to your screenshots and everything you copy.
 
-[Website](https://arslanym.github.io/dropbite/) &nbsp;·&nbsp;
-[Download](https://github.com/ArslanYM/dropbite/releases/latest) &nbsp;·&nbsp;
+[Website](https://arslanym.github.io/Dropbite/) &nbsp;·&nbsp;
+[Download](https://github.com/ArslanYM/Dropbite/releases/latest) &nbsp;·&nbsp;
 [Privacy](PRIVACY.md) &nbsp;·&nbsp;
 [Contributing](CONTRIBUTING.md)
 
@@ -65,14 +65,14 @@ accent color from the character you pick.
 | --- | --- |
 | ![Pinned items grouped into links, files and notes](docs/assets/panel-pinned-dark.png) | ![Clipboard history](docs/assets/panel-clipboard-dark.png) |
 
-<sub>The images and the [video](https://arslanym.github.io/dropbite/) show the app's
+<sub>The images and the [video](https://arslanym.github.io/Dropbite/) show the app's
 real views with sample data on a drawn desktop. They are made by
 `./Scripts/make-demo-video.sh` and are not recordings of anyone's screen.</sub>
 
 ## Install
 
 **Download.** Get `Dropbite.zip` from the
-[latest release](https://github.com/ArslanYM/dropbite/releases/latest), unzip it and
+[latest release](https://github.com/ArslanYM/Dropbite/releases/latest), unzip it and
 move `Dropbite.app` to Applications.
 
 The app is not notarized yet, so macOS blocks the first launch. To allow it once:
@@ -86,7 +86,7 @@ Or run `xattr -dr com.apple.quarantine /Applications/Dropbite.app` in Terminal.
 **Or build it yourself.** You need Xcode 16 or later. There are no dependencies.
 
 ```bash
-git clone https://github.com/ArslanYM/dropbite.git
+git clone https://github.com/ArslanYM/Dropbite.git
 cd dropbite
 xcodebuild -project Dropbite.xcodeproj -scheme Dropbite -configuration Release -derivedDataPath build build
 cp -R build/Build/Products/Release/Dropbite.app /Applications/

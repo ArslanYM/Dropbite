@@ -8,7 +8,7 @@ no network. Changes that keep it that way are the easiest to merge.
 You need macOS 13 or later and Xcode 16 or later (the project uses folder-synced groups).
 
 ```bash
-git clone https://github.com/ArslanYM/dropbite.git
+git clone https://github.com/ArslanYM/Dropbite.git
 cd dropbite
 xcodebuild -project Dropbite.xcodeproj -scheme Dropbite -configuration Debug -derivedDataPath build build
 xcodebuild -project Dropbite.xcodeproj -scheme Dropbite -derivedDataPath build test
