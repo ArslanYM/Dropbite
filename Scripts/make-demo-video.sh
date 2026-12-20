@@ -30,8 +30,10 @@ for theme in light dark; do
   ffmpeg -loglevel error -y -ss "$(awk -F'\t' 'NR == 3 { print $1 - 2.6 }' "$frames/cues.txt")" \
     -i "docs/assets/dropbite-demo-$theme.mp4" -frames:v 1 -q:v 3 "docs/assets/dropbite-demo-$theme-poster.jpg"
 done
-cp "$work"/panel-*.png "$work"/buddies-*.png "$work"/preferences.png docs/assets/
-for file in "$work"/stage-*.png; do
+# Only what the website and the README show.
+cp "$work"/panel-*.png "$work"/buddies-light.png docs/assets/
+rm -f docs/assets/panel-search-dark.png
+for file in "$work"/stage-feed-*.png; do
   sips -Z 1600 "$file" --out "docs/assets/$(basename "$file")" >/dev/null
 done
 # The single characters are shown small on the website, so half size is plenty.
